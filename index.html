@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Plan Interactivo de Running para Camilo y Mauricio</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Chosen Palette: Warm Neutrals -->
+    <!-- Application Structure Plan: A task-oriented single-page app with four main sections navigated by a fixed top bar: 'Fundamentos' (the why), 'Calentamiento' (pre-run), 'Enfriamiento' (post-run), and 'Adaptación' (advanced). This structure separates theory from practice, allowing users to quickly access the specific routine they need. Interactive cards are used for exercises to present information cleanly and encourage exploration without overwhelming the user. -->
+    <!-- Visualization & Content Choices: Report Info: Exercise tables -> Goal: Instruct -> Presentation: Interactive HTML/CSS cards -> Interaction: Click-to-expand -> Justification: More engaging and mobile-friendly than static tables. Report Info: Adaptation advice -> Goal: Organize -> Presentation: Tabbed interface -> Interaction: Click-to-switch -> Justification: Prevents information overload by showing only relevant content. All visuals are built with HTML/Tailwind. -->
+    <!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #FDFBF8;
+            color: #3D3D3D;
+        }
+        .nav-link {
+            transition: all 0.3s ease;
+            border-bottom: 2px solid transparent;
+        }
+        .nav-link.active, .nav-link:hover {
+            border-bottom-color: #F59E0B; /* amber-500 */
+            color: #D97706; /* amber-600 */
+        }
+        .content-section {
+            display: none;
+        }
+        .content-section.active {
+            display: block;
+        }
+        .tab-btn {
+            transition: all 0.2s ease;
+        }
+        .tab-btn.active {
+            background-color: #F59E0B;
+            color: #ffffff;
+        }
+        .tab-content {
+            display: none;
+        }
+        .tab-content.active {
+            display: block;
+        }
+        .hero-image {
+            height: 300px;
+            object-fit: cover;
+        }
+    </style>
+</head>
+<body class="antialiased">
+
+    <header class="bg-white/80 backdrop-blur-lg shadow-sm sticky top-0 z-50">
+        <div class="container mx-auto px-4 py-4">
+            <div class="text-center">
+                <h1 class="text-2xl md:text-3xl font-bold text-amber-700">Plan de Running Personalizado</h1>
+                <p class="text-sm md:text-base text-gray-600 mt-1">Tu guía interactiva de calentamiento y estiramiento</p>
+            </div>
+            <nav class="mt-4">
+                <ul class="flex justify-center items-center space-x-4 md:space-x-8 border-b border-gray-200">
+                    <li><a href="#fundamentos" class="nav-link active py-2 px-2 text-sm md:text-base font-semibold text-gray-500" data-target="fundamentos">Fundamentos</a></li>
+                    <li><a href="#calentamiento" class="nav-link py-2 px-2 text-sm md:text-base font-semibold text-gray-500" data-target="calentamiento">Calentamiento</a></li>
+                    <li><a href="#enfriamiento" class="nav-link py-2 px-2 text-sm md:text-base font-semibold text-gray-500" data-target="enfriamiento">Enfriamiento</a></li>
+                    <li><a href="#adaptacion" class="nav-link py-2 px-2 text-sm md:text-base font-semibold text-gray-500" data-target="adaptacion">Adaptación</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container mx-auto px-4 py-8 md:py-12">
+        
+        <section id="fundamentos" class="content-section active">
+            <div class="text-center mb-10">
+                <h2 class="text-3xl font-bold text-gray-800">La Ciencia Detrás de tu Carrera</h2>
+                <p class="mt-2 text-gray-600 max-w-3xl mx-auto">Comprender el "porqué" es clave. El calentamiento activa tu cuerpo para el esfuerzo, mientras que el enfriamiento inicia el proceso de recuperación. Son dos fases distintas con objetivos cruciales para tu rendimiento y prevención de lesiones.</p>
+            </div>
+            <div class="grid md:grid-cols-2 gap-8">
+                <div class="bg-white rounded-xl shadow-md border border-gray-100 p-6">
+                    <h3 class="text-xl font-bold text-amber-600 mb-3">⚡ Calentamiento Dinámico: Activación</h3>
+                    <p class="text-gray-700">El objetivo es preparar tu cuerpo para correr, no estirarlo pasivamente. Elevamos la temperatura muscular, mejoramos la elasticidad y "despertamos" la conexión entre cerebro y músculos. Esto se traduce en movimientos más eficientes desde el primer paso y un menor riesgo de desgarros.</p>
+                </div>
+                <div class="bg-white rounded-xl shadow-md border border-gray-100 p-6">
+                    <h3 class="text-xl font-bold text-amber-600 mb-3">🧘 Enfriamiento y Estiramiento: Restauración</h3>
+                    <p class="text-gray-700">Después de correr, el objetivo es restaurar y recuperar. Una caminata suave permite que tu ritmo cardíaco baje gradualmente. Luego, con los músculos calientes, los estiramientos estáticos ayudan a devolverles su longitud, aliviar la rigidez y mejorar la flexibilidad.</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="calentamiento" class="content-section">
+            <div class="text-center mb-10">
+                <h2 class="text-3xl font-bold text-gray-800">Rutina de Calentamiento (10-15 min)</h2>
+                <p class="mt-2 text-gray-600 max-w-3xl mx-auto">Prepara tu cuerpo para el rendimiento. Sigue estas fases en orden para una activación completa y segura antes de cada carrera.</p>
+            </div>
+            <div id="warmup-exercises" class="space-y-6"></div>
+        </section>
+
+        <section id="enfriamiento" class="content-section">
+            <div class="text-center mb-10">
+                <h2 class="text-3xl font-bold text-gray-800">Rutina de Enfriamiento (10-15 min)</h2>
+                <p class="mt-2 text-gray-600 max-w-3xl mx-auto">Inicia tu recuperación. Esta rutina post-carrera ayuda a tu cuerpo a volver a la calma y mejora tu flexibilidad a largo plazo.</p>
+            </div>
+            <div id="cooldown-exercises" class="space-y-6"></div>
+        </section>
+
+        <section id="adaptacion" class="content-section">
+            <div class="text-center mb-10">
+                <h2 class="text-3xl font-bold text-gray-800">Adapta tu Rutina</h2>
+                <p class="mt-2 text-gray-600 max-w-3xl mx-auto">Tu plan no es estático. Ajústalo según el tipo de entrenamiento para maximizar los beneficios y escuchar a tu cuerpo.</p>
+            </div>
+            <div class="max-w-4xl mx-auto bg-white rounded-xl shadow-md border border-gray-100 p-4 sm:p-6">
+                <div class="flex flex-col sm:flex-row justify-center border-b-2 border-gray-200 mb-4">
+                    <button class="tab-btn active text-gray-600 font-semibold py-2 px-4 rounded-t-lg" data-tab="facil">Carrera Fácil</button>
+                    <button class="tab-btn text-gray-600 font-semibold py-2 px-4 rounded-t-lg" data-tab="larga">Carrera Larga</button>
+                    <button class="tab-btn text-gray-600 font-semibold py-2 px-4 rounded-t-lg" data-tab="velocidad">Velocidad</button>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6 items-center">
+                    <div class="md:col-span-2">
+                        <div id="facil" class="tab-content active p-4">
+                            <h3 class="font-bold text-lg text-amber-700">Carrera Fácil o de Recuperación</h3>
+                            <p class="mt-2 text-gray-700">Para estas carreras, el protocolo base es perfecto. El objetivo principal es fomentar el flujo sanguíneo y la movilidad sin añadir estrés innecesario. Sigue las rutinas de calentamiento y enfriamiento tal como se presentan.</p>
+                        </div>
+                        <div id="larga" class="tab-content p-4">
+                            <h3 class="font-bold text-lg text-amber-700">Carrera Larga</h3>
+                            <p class="mt-2 text-gray-700">Para prepararte para un esfuerzo prolongado, considera extender la fase de activación cardiovascular del calentamiento a 5-7 minutos. La rutina de estiramiento post-carrera es absolutamente crucial aquí; no te la saltes para asegurar una buena recuperación.</p>
+                        </div>
+                        <div id="velocidad" class="tab-content p-4">
+                            <h3 class="font-bold text-lg text-amber-700">Trabajo de Velocidad (Intervalos/Tempo)</h3>
+                            <p class="mt-2 text-gray-700">Este es el entrenamiento más exigente y requiere la mayor preparación. Extiende tu calentamiento a 15-20 minutos, añade ejercicios de técnica de carrera y de 2 a 4 "progresiones" (carreras cortas aumentando la velocidad gradualmente) para preparar tu sistema neuromuscular.</p>
+                        </div>
+                    </div>
+                    <div class="md:col-span-1 p-4">
+                        <img src="https://images.pexels.com/photos/163487/runner-run-sport-track-163487.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1" alt="Corredor en una pista de atletismo" class="rounded-lg shadow-lg w-full h-auto object-cover">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const warmupData = [
+                { phase: '1. Activación CV', name: 'Caminata Rápida a Trote Ligero', duration: '3-5 min', desc: 'Iniciar con una caminata a paso vivo, progresando a un trote muy suave. El ritmo debe permitir una conversación cómoda.', imageUrl: 'https://placehold.co/400x300/f5b041/ffffff?text=Trote+Ligero' },
+                { phase: '2. Movilidad Articular', name: 'Círculos de Tobillo', duration: '10 círculos/dirección/pie', desc: 'De pie, levantar un pie y realizar círculos lentos y controlados con el tobillo en ambas direcciones.', imageUrl: 'https://placehold.co/400x300/f5b041/ffffff?text=Círculos+de+Tobillo' },
+                { phase: '2. Movilidad Articular', name: 'Círculos de Cadera', duration: '10 círculos/dirección/pierna', desc: 'De pie, levantar una rodilla a 90 grados y realizar círculos amplios con la cadera hacia afuera y adentro.', imageUrl: 'https://placehold.co/400x300/f5b041/ffffff?text=Círculos+de+Cadera' },
+                { phase: '3. Estiramiento Dinámico', name: 'Balanceos de Pierna (Frontales)', duration: '10-12 balanceos/pierna', desc: 'Apoyado en una pared, balancear una pierna hacia adelante y atrás de forma controlada.', imageUrl: 'https://placehold.co/400x300/f5b041/ffffff?text=Balanceos+Frontales' },
+                { phase: '3. Estiramiento Dinámico', name: 'Balanceos de Pierna (Laterales)', duration: '10-12 balanceos/pierna', desc: 'De frente a una pared, balancear una pierna de lado a lado frente al cuerpo.', imageUrl: 'https://placehold.co/400x300/f5b041/ffffff?text=Balanceos+Laterales' },
+                { phase: '3. Estiramiento Dinámico', name: 'Zancadas Caminando con Torsión', duration: '8-10 reps/pierna', desc: 'Dar un paso largo en zancada y girar el torso hacia el lado de la pierna delantera.', imageUrl: 'https://placehold.co/400x300/f5b041/ffffff?text=Zancadas+con+Torsión' },
+                { phase: '3. Activación', name: 'Barridos de Isquiotibiales', duration: '8-10 reps/pierna', desc: 'Da un paso corto y apoya el talón con los dedos apuntando hacia arriba. Mantén esa pierna recta y la espalda plana, empuja las caderas hacia atrás como si fueras a sentarte. Barre las manos hacia el pie sintiendo una activación en el isquiotibial, no un estiramiento forzado. El movimiento debe ser rítmico y controlado.', imageUrl: 'https://placehold.co/400x300/f5b041/ffffff?text=Barridos+de+Isquios' },
+                { phase: '3. Activación', name: 'Rodillas Arriba y Talones Atrás', duration: '20 metros cada uno', desc: 'Avanzando, levantar rodillas al pecho y luego llevar talones a los glúteos.', imageUrl: 'https://placehold.co/400x300/f5b041/ffffff?text=Rodillas+y+Talones' }
+            ];
+
+            const cooldownData = [
+                { phase: '1. Enfriamiento Activo', name: 'Caminata Lenta', duration: '3-5 min', desc: 'Reducir el ritmo a una caminata lenta, permitiendo que la respiración y el pulso disminuyan progresivamente.', imageUrl: 'https://placehold.co/400x300/3498db/ffffff?text=Caminata+Lenta' },
+                { phase: '2. Estiramiento Estático', name: 'Estiramiento de Cuádriceps', duration: '20-30 seg/pierna', desc: 'De pie, llevar el talón al glúteo. Mantener las rodillas juntas.', imageUrl: 'https://placehold.co/400x300/3498db/ffffff?text=Est.+Cuádriceps' },
+                { phase: '2. Estiramiento Estático', name: 'Estiramiento de Isquiotibiales', duration: '20-30 seg/pierna', desc: 'Colocar el talón en un bordillo bajo, inclinar el torso hacia adelante con la espalda recta.', imageUrl: 'https://placehold.co/400x300/3498db/ffffff?text=Est.+Isquiotibiales' },
+                { phase: '2. Estiramiento Estático', name: 'Estiramiento de Gemelos', duration: '20-30 seg/pierna', desc: 'Frente a una pared, dar un paso atrás manteniendo el talón en el suelo. Repetir con rodilla flexionada.', imageUrl: 'https://placehold.co/400x300/3498db/ffffff?text=Est.+Gemelos' },
+                { phase: '2. Estiramiento Estático', name: 'Estiramiento de Flexor de Cadera', duration: '20-30 seg/pierna', desc: 'Arrodillado, empujar suavemente las caderas hacia adelante manteniendo el torso erguido.', imageUrl: 'https://placehold.co/400x300/3498db/ffffff?text=Est.+Flexor+Cadera' },
+                { phase: '2. Estiramiento Estático', name: 'Estiramiento de Glúteo (Figura 4)', duration: '20-30 seg/pierna', desc: 'Tumbado, cruzar un tobillo sobre el muslo opuesto y tirar suavemente hacia el pecho.', imageUrl: 'https://placehold.co/400x300/3498db/ffffff?text=Est.+Glúteo' },
+                { phase: '2. Estiramiento Estático', name: 'Estiramiento de Aductores', duration: '20-30 seg', desc: 'Sentado, juntar las plantas de los pies y presionar suavemente las rodillas hacia el suelo.', imageUrl: 'https://placehold.co/400x300/3498db/ffffff?text=Est.+Aductores' }
+            ];
+
+            function createExerciseCard(exercise) {
+                return `
+                    <div class="exercise-card bg-white rounded-xl shadow-md border border-gray-100 overflow-hidden">
+                        <div class="p-6">
+                            <span class="text-sm font-semibold uppercase text-amber-600">${exercise.phase}</span>
+                            <div class="flex justify-between items-start mt-1">
+                                <h4 class="text-xl font-bold text-gray-800">${exercise.name}</h4>
+                                <span class="text-lg font-semibold text-gray-600 flex-shrink-0 ml-4">${exercise.duration}</span>
+                            </div>
+                        </div>
+                        <div class="px-6 pb-6 grid grid-cols-1 md:grid-cols-5 gap-6 items-center">
+                             <div class="md:col-span-3">
+                                <p class="text-lg text-gray-700 leading-relaxed">${exercise.desc}</p>
+                            </div>
+                            <div class="md:col-span-2">
+                                <img src="${exercise.imageUrl}" alt="Ejemplo del ejercicio ${exercise.name}" class="rounded-lg w-full h-auto object-cover shadow-md">
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }
+
+            const warmupContainer = document.getElementById('warmup-exercises');
+            const cooldownContainer = document.getElementById('cooldown-exercises');
+            warmupContainer.innerHTML = warmupData.map(createExerciseCard).join('');
+            cooldownContainer.innerHTML = cooldownData.map(createExerciseCard).join('');
+
+            const navLinks = document.querySelectorAll('.nav-link');
+            const sections = document.querySelectorAll('.content-section');
+            navLinks.forEach(link => {
+                link.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    const targetId = link.getAttribute('data-target');
+                    
+                    navLinks.forEach(l => l.classList.remove('active'));
+                    link.classList.add('active');
+
+                    sections.forEach(section => {
+                        section.classList.remove('active');
+                        if (section.id === targetId) {
+                            section.classList.add('active');
+                        }
+                    });
+                    window.scrollTo({ top: 0, behavior: 'smooth' });
+                });
+            });
+
+            const tabBtns = document.querySelectorAll('.tab-btn');
+            const tabContents = document.querySelectorAll('.tab-content');
+            tabBtns.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const tabId = btn.getAttribute('data-tab');
+                    
+                    tabBtns.forEach(b => b.classList.remove('active'));
+                    btn.classList.add('active');
+
+                    tabContents.forEach(content => {
+                        content.classList.remove('active');
+                        if (content.id === tabId) {
+                            content.classList.add('active');
+                        }
+                    });
+                });
+            });
+        });
+    </script>
+</body>
+</html>
